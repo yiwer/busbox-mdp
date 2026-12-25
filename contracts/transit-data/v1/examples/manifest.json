@@ -1,0 +1,30 @@
+{
+  "sourceId": "city-a",
+  "scopeRevision": "visible-1",
+  "networkId": "net-1",
+  "namespace": "city-a-2026",
+  "schemaRevision": "schema-1",
+  "coordinateSystem": "GCJ-02",
+  "directionMode": "code",
+  "timezone": "Asia/Shanghai",
+  "snapshotId": "snap-17",
+  "sourceRevision": "R17",
+  "context": {
+    "kind": "live"
+  },
+  "coverage": "full",
+  "createdAt": "2026-12-24T08:00:00+08:00",
+  "expiresAt": "2026-12-25T08:00:00+08:00",
+  "afterCursor": "C17",
+  "counts": {
+    "stops": 2,
+    "lines": 1,
+    "patterns": 1,
+    "routeStops": 3
+  },
+  "pageDigests": [
+    "013263bdd90b6961804b3f1a8352f9fb827f8397e9f28301be7bd9da8a64228b",
+    "1cf22647619ae8ebf30a624b172f8808cc6b3b6dfa67b52cfc18e91ed5f2b931"
+  ],
+  "contentDigest": "2b8bfc9b512940c7f179a322ee498d5b7ab7bc4465377eb762529dfdcc537f48"
+}

@@ -1,0 +1,4480 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Busbox Transit Data API",
+    "version": "1.0.0",
+    "description": "站线数据提供方契约。语义约束、能力分级与错误目录见 transit-data-v1.md。"
+  },
+  "servers": [
+    {
+      "url": "/transit/v1"
+    }
+  ],
+  "security": [
+    {
+      "sourceAccess": []
+    }
+  ],
+  "paths": {
+    "/sources/{sourceId}": {
+      "get": {
+        "operationId": "describe",
+        "summary": "发现数据源及逐动作能力",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/plans": {
+      "get": {
+        "operationId": "listPlans",
+        "summary": "列出授权可见的空间及计划",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/snapshots": {
+      "post": {
+        "operationId": "openSnapshot",
+        "summary": "打开指定轨道的不可变快照",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenSnapshotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/snapshots/{snapshotId}/pages/{page}": {
+      "get": {
+        "operationId": "readPage",
+        "summary": "按固定页号读取原始数据",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/snapshots/{snapshotId}/search": {
+      "post": {
+        "operationId": "search",
+        "summary": "在版本内检索站点或线路",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/snapshots/{snapshotId}/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "summary": "批量解析停靠、走向和站线引用",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "snapshotId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resolved"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/changes": {
+      "get": {
+        "operationId": "changes",
+        "summary": "按来源游标拉取有序变更",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/change-previews": {
+      "post": {
+        "operationId": "previewChange",
+        "summary": "按所见修订预演站线修改",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/commands": {
+      "post": {
+        "operationId": "submitChange",
+        "summary": "提交修正或变更提案",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已应用或已登记的终态回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "applied",
+                        "conflict",
+                        "rejected"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "已受理，须查回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "pending",
+                        "unknown"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/commands/{commandId}": {
+      "get": {
+        "operationId": "getReceipt",
+        "summary": "按原来源、命名空间及命令 ID 查询结果",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "commandId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            }
+          },
+          {
+            "name": "namespace",
+            "in": "query",
+            "required": true,
+            "description": "必须使用原命令的 basis.namespace。不得以当前命名空间代替。",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_.~-]+$"
+            },
+            "example": "city-a-2026"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "结构化失败，见 v1 错误目录",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sourceAccess": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "目标站线资源的访问令牌。租户和来源范围由服务端验证。"
+      }
+    },
+    "schemas": {
+      "LiveContext": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "live"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "WorkspaceContext": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "workspace"
+          },
+          "workspaceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "kind",
+          "workspaceId"
+        ],
+        "additionalProperties": false
+      },
+      "PlanContext": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "plan"
+          },
+          "planId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "kind",
+          "planId"
+        ],
+        "additionalProperties": false
+      },
+      "Context": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LiveContext"
+          },
+          {
+            "$ref": "#/components/schemas/WorkspaceContext"
+          },
+          {
+            "$ref": "#/components/schemas/PlanContext"
+          }
+        ]
+      },
+      "WriteContext": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LiveContext"
+          },
+          {
+            "$ref": "#/components/schemas/WorkspaceContext"
+          }
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "scopeRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "当前授权数据范围的不透明修订。变化后旧游标失效，不能由差集推断删除。"
+          },
+          "protocolVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "networkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "coordinateSystem": {
+            "type": "string",
+            "enum": [
+              "GCJ-02",
+              "WGS-84",
+              "BD-09"
+            ]
+          },
+          "directionMode": {
+            "type": "string",
+            "enum": [
+              "orientation",
+              "code"
+            ]
+          },
+          "schemaRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "readContexts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "live",
+                "workspace",
+                "plan"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "contains": {
+              "type": "string",
+              "const": "live"
+            },
+            "uniqueItems": true
+          },
+          "identityPolicy": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "mapped"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "changes",
+                "search",
+                "resolve",
+                "listPlans"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 4,
+            "uniqueItems": true
+          },
+          "writes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "stop.update",
+                    "line.update",
+                    "pattern.update",
+                    "pattern.replaceStops",
+                    "line.setStatus",
+                    "pattern.setStatus"
+                  ]
+                },
+                "contexts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "workspace"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                },
+                "modes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "proposal",
+                      "direct"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "minItems": 1,
+                  "maxItems": 128,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "action",
+                "contexts",
+                "modes",
+                "fields"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "maxPageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "retentionHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "cursorRetentionHours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "receiptRetentionHours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "scopeRevision",
+          "protocolVersion",
+          "sourceId",
+          "networkId",
+          "namespace",
+          "timezone",
+          "coordinateSystem",
+          "directionMode",
+          "schemaRevision",
+          "readContexts",
+          "identityPolicy",
+          "features",
+          "writes",
+          "maxPageSize",
+          "retentionHours",
+          "cursorRetentionHours",
+          "receiptRetentionHours"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "features": {
+                  "contains": {
+                    "enum": [
+                      "changes"
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "cursorRetentionHours": {
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "writes": {
+                  "minItems": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "receiptRetentionHours": {
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "features": {
+                  "contains": {
+                    "enum": [
+                      "listPlans"
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "readContexts": {
+                  "contains": {
+                    "enum": [
+                      "workspace",
+                      "plan"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "readContexts": {
+                  "maxItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "writes": {
+                  "contains": {
+                    "properties": {
+                      "contexts": {
+                        "contains": {
+                          "enum": [
+                            "workspace"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "readContexts": {
+                  "contains": {
+                    "enum": [
+                      "workspace"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlanContext"
+              },
+              {
+                "$ref": "#/components/schemas/WorkspaceContext"
+              }
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "effectiveDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "published",
+              "discarded"
+            ]
+          }
+        },
+        "required": [
+          "context",
+          "revision",
+          "name",
+          "effectiveDate",
+          "sortOrder",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "PlanPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "Coordinates": {
+        "type": "object",
+        "properties": {
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "lng",
+          "lat"
+        ],
+        "additionalProperties": false
+      },
+      "StationFields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coordinates"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roadCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "platformTypeCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "direction",
+          "status",
+          "extraProperties"
+        ],
+        "additionalProperties": false
+      },
+      "Stop": {
+        "type": "object",
+        "properties": {
+          "stopId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "rev": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coordinates"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roadCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "platformTypeCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              ]
+            }
+          },
+          "transfers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "landmarkId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "\\S"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "distanceM": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "metroLines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "lineId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "\\S"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "color": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "iconRef": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200,
+                            "pattern": "\\S"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "lineId",
+                      "name",
+                      "color",
+                      "iconRef"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 5000
+                }
+              },
+              "required": [
+                "landmarkId",
+                "name",
+                "distanceM",
+                "priority",
+                "metroLines"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          }
+        },
+        "required": [
+          "stopId",
+          "rev",
+          "name",
+          "direction",
+          "status",
+          "extraProperties"
+        ],
+        "additionalProperties": false
+      },
+      "Fare": {
+        "type": "object",
+        "properties": {
+          "fareSystemCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "fareMin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,5})\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fareMax": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,5})\\.[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fareNote": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "ticketTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          }
+        },
+        "required": [
+          "fareSystemCode",
+          "fareMin",
+          "fareMax",
+          "ticketTypeCode"
+        ],
+        "additionalProperties": false
+      },
+      "LineFields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "companyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lineTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "fare": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fare"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "number",
+          "extraProperties"
+        ],
+        "additionalProperties": false
+      },
+      "Line": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "rev": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "companyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lineTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "fare": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fare"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "suspended"
+            ]
+          }
+        },
+        "required": [
+          "lineId",
+          "rev",
+          "name",
+          "number",
+          "extraProperties",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "PatternFields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "directionKindCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "patternTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "pairedPatternId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceDaysNote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceTypeCode": {
+            "type": "string",
+            "enum": [
+              "interval",
+              "scheduled"
+            ]
+          },
+          "serviceTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "departureTimes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "minItems": 0,
+            "maxItems": 1440,
+            "uniqueItems": true
+          },
+          "startStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "directionKindCode",
+          "patternTypeCode"
+        ],
+        "additionalProperties": false
+      },
+      "RouteStop": {
+        "type": "object",
+        "properties": {
+          "routeStopId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "stopId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "pass": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "routeStopId",
+          "stopId",
+          "seq",
+          "pass",
+          "extraProperties"
+        ],
+        "additionalProperties": false
+      },
+      "RoutePattern": {
+        "type": "object",
+        "properties": {
+          "routePatternId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "rev": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "directionKindCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "patternTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "pairedPatternId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceDaysNote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceTypeCode": {
+            "type": "string",
+            "enum": [
+              "interval",
+              "scheduled"
+            ]
+          },
+          "serviceTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "departureTimes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "minItems": 0,
+            "maxItems": 1440,
+            "uniqueItems": true
+          },
+          "startStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lineId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "suspended"
+            ]
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteStop"
+            },
+            "minItems": 1,
+            "maxItems": 5000
+          }
+        },
+        "required": [
+          "routePatternId",
+          "rev",
+          "name",
+          "directionKindCode",
+          "patternTypeCode",
+          "lineId",
+          "status",
+          "stops"
+        ],
+        "additionalProperties": false
+      },
+      "Company": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "serviceHotline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        },
+        "required": [
+          "companyId",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "Region": {
+        "type": "object",
+        "properties": {
+          "regionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "regionId",
+          "name",
+          "parentId"
+        ],
+        "additionalProperties": false
+      },
+      "CodeEntry": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category",
+          "code",
+          "labels",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "FieldDef": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "line",
+              "routeStop"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "dataType": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "select",
+              "string_list"
+            ]
+          },
+          "codeTableCategory": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "scope",
+          "key",
+          "dataType",
+          "codeTableCategory",
+          "labels",
+          "enabled"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "dataType": {
+                  "const": "select"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "codeTableCategory": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Company"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CodeEntry"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldDef"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "sameRouteSingleBind": {
+            "type": "boolean"
+          },
+          "unavailableFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          }
+        },
+        "required": [
+          "companies",
+          "regions",
+          "codes",
+          "fields",
+          "sameRouteSingleBind",
+          "unavailableFields"
+        ],
+        "additionalProperties": false
+      },
+      "OpenSnapshotRequest": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "atRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "additionalProperties": false
+      },
+      "Counts": {
+        "type": "object",
+        "properties": {
+          "stops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "patterns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "routeStops": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "stops",
+          "lines",
+          "patterns",
+          "routeStops"
+        ],
+        "additionalProperties": false
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "scopeRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "当前授权数据范围的不透明修订。变化后旧游标失效，不能由差集推断删除。"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "networkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "snapshotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "schemaRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "coordinateSystem": {
+            "type": "string",
+            "enum": [
+              "GCJ-02",
+              "WGS-84",
+              "BD-09"
+            ]
+          },
+          "directionMode": {
+            "type": "string",
+            "enum": [
+              "orientation",
+              "code"
+            ]
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "full",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "afterCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "counts": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "pageDigests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "minItems": 1,
+            "maxItems": 100000
+          },
+          "contentDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "scopeRevision",
+          "sourceId",
+          "networkId",
+          "namespace",
+          "snapshotId",
+          "context",
+          "sourceRevision",
+          "schemaRevision",
+          "coordinateSystem",
+          "directionMode",
+          "timezone",
+          "coverage",
+          "createdAt",
+          "expiresAt",
+          "afterCursor",
+          "counts",
+          "pageDigests",
+          "contentDigest"
+        ],
+        "additionalProperties": false
+      },
+      "Page": {
+        "type": "object",
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "catalog": {
+            "$ref": "#/components/schemas/Catalog"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutePattern"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "snapshotId",
+          "sourceRevision",
+          "page",
+          "stops",
+          "lines",
+          "patterns"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "page": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "catalog"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "catalog"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "SearchRequest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "line"
+            ]
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "bbox": {
+            "type": "object",
+            "properties": {
+              "west": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "south": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "east": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "north": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              }
+            },
+            "required": [
+              "west",
+              "south",
+              "east",
+              "north"
+            ],
+            "additionalProperties": false
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "line"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "bbox"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "SearchPage": {
+        "type": "object",
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Stop"
+                },
+                {
+                  "$ref": "#/components/schemas/Line"
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "snapshotId",
+          "items",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "EntityRef": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "line",
+              "pattern",
+              "routeStop"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "ResolveRequest": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityRef"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "includePassing": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "includePassing"
+        ],
+        "additionalProperties": false
+      },
+      "Resolved": {
+        "type": "object",
+        "properties": {
+          "snapshotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "patterns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoutePattern"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityRef"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "snapshotId",
+          "stops",
+          "lines",
+          "patterns",
+          "missing"
+        ],
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "live.corrected",
+              "workspace.changed",
+              "plan.changed",
+              "plan.published",
+              "plan.rescheduled",
+              "plan.discarded",
+              "catalog.changed"
+            ]
+          },
+          "context": {
+            "$ref": "#/components/schemas/Context"
+          },
+          "parentRevision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityRef"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "deleted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityRef"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "fullRefresh": {
+            "type": "boolean"
+          },
+          "planId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "effectiveDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "commandId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          }
+        },
+        "required": [
+          "eventId",
+          "sourceId",
+          "kind",
+          "context",
+          "parentRevision",
+          "sourceRevision",
+          "occurredAt",
+          "changed",
+          "deleted",
+          "fullRefresh"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "live.corrected",
+                    "catalog.changed"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "$ref": "#/components/schemas/LiveContext"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "workspace.changed"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "$ref": "#/components/schemas/WorkspaceContext"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "plan.changed"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "$ref": "#/components/schemas/PlanContext"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "plan.published"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "$ref": "#/components/schemas/LiveContext"
+                }
+              },
+              "required": [
+                "planId",
+                "effectiveDate"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "plan.rescheduled"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlanContext"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WorkspaceContext"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "planId",
+                "effectiveDate"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "plan.discarded"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlanContext"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WorkspaceContext"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "planId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "plan.discarded"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "changed": {
+                  "maxItems": 0
+                },
+                "deleted": {
+                  "maxItems": 0
+                },
+                "fullRefresh": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ChangePage": {
+        "type": "object",
+        "properties": {
+          "scopeRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "当前授权数据范围的不透明修订。变化后旧游标失效，不能由差集推断删除。"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "fromCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          }
+        },
+        "required": [
+          "scopeRevision",
+          "sourceId",
+          "fromCursor",
+          "nextCursor",
+          "hasMore",
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "StopPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coordinates"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roadCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "platformTypeCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "LinePatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "labels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "companyId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lineTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "fare": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fare"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extraProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "PatternPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "directionKindCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "patternTypeCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "pairedPatternId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceDaysNote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serviceTypeCode": {
+            "type": "string",
+            "enum": [
+              "interval",
+              "scheduled"
+            ]
+          },
+          "serviceTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "departureTimes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "minItems": 0,
+            "maxItems": 1440,
+            "uniqueItems": true
+          },
+          "startStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endStopLabel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "NewStopOrder": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "routeStopId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "stopId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "extraProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "routeStopId",
+              "stopId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "clientRef": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "stopId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "extraProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "minItems": 0,
+                      "maxItems": 256
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "clientRef",
+              "stopId"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ReadBasis": {
+        "type": "object",
+        "description": "Exact values from the manifest used to prepare the command. The sibling context identifies its track. The server verifies both against its own snapshot record and current authorization.",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "networkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "namespace": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "scopeRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "当前授权数据范围的不透明修订。变化后旧游标失效，不能由差集推断删除。"
+          },
+          "snapshotId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "sourceId",
+          "networkId",
+          "namespace",
+          "scopeRevision",
+          "snapshotId",
+          "sourceRevision"
+        ]
+      },
+      "Command": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "stop.update"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "stopId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "stopId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "$ref": "#/components/schemas/StopPatch"
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "line.update"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "lineId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "lineId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "$ref": "#/components/schemas/LinePatch"
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "pattern.update"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "lineId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  },
+                  "routePatternId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "lineId",
+                  "routePatternId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "$ref": "#/components/schemas/PatternPatch"
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "pattern.replaceStops"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "lineId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  },
+                  "routePatternId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "lineId",
+                  "routePatternId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "type": "object",
+                "properties": {
+                  "stops": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/NewStopOrder"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5000
+                  }
+                },
+                "required": [
+                  "stops"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "line.setStatus"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "lineId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "lineId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "running",
+                      "suspended"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.~-]+$"
+              },
+              "expectedBindingRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "basis": {
+                "$ref": "#/components/schemas/ReadBasis"
+              },
+              "context": {
+                "$ref": "#/components/schemas/WriteContext"
+              },
+              "expectedRevision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "proposal",
+                  "direct"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "action": {
+                "type": "string",
+                "const": "pattern.setStatus"
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "lineId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  },
+                  "routePatternId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "lineId",
+                  "routePatternId"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "running",
+                      "suspended"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "commandId",
+              "expectedBindingRevision",
+              "basis",
+              "context",
+              "expectedRevision",
+              "mode",
+              "reason",
+              "action",
+              "target",
+              "patch"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Preview": {
+        "type": "object",
+        "properties": {
+          "commandId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "basis": {
+            "$ref": "#/components/schemas/ReadBasis"
+          },
+          "expectedBindingRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "context": {
+            "$ref": "#/components/schemas/WriteContext"
+          },
+          "previewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "previewDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityRef"
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "approvalRequired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "commandId",
+          "basis",
+          "expectedBindingRevision",
+          "context",
+          "previewId",
+          "previewDigest",
+          "expiresAt",
+          "changed",
+          "warnings",
+          "approvalRequired"
+        ],
+        "additionalProperties": false
+      },
+      "Submission": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "$ref": "#/components/schemas/Command"
+          },
+          "previewId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "previewDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approvalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          }
+        },
+        "required": [
+          "command",
+          "previewId",
+          "previewDigest"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "commandId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "basis": {
+            "$ref": "#/components/schemas/ReadBasis"
+          },
+          "expectedBindingRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "context": {
+            "$ref": "#/components/schemas/WriteContext"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "applied",
+              "rejected",
+              "conflict",
+              "unknown"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resultRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "assignedIds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "clientRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9_.~-]+$"
+                },
+                "routeStopId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "clientRef",
+                "routeStopId"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "sourceId",
+          "commandId",
+          "basis",
+          "expectedBindingRevision",
+          "context",
+          "status",
+          "updatedAt"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "applied"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "sourceRevision",
+                "resultRevision"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "sourceRevision"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "resultRevision"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "eventId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "assignedIds"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "conflict",
+                    "rejected"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "message"
+              ]
+            }
+          }
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.~-]+$"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "currentRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pointer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "pointer",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 5000
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "requestId",
+          "retryable"
+        ],
+        "additionalProperties": true
+      }
+    }
+  }
+}

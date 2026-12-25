@@ -1,0 +1,25 @@
+{
+  "sourceId": "city-a",
+  "scopeRevision": "visible-1",
+  "fromCursor": "W2-C4",
+  "events": [
+    {
+      "sourceId": "city-a",
+      "eventId": "W2-E5",
+      "kind": "plan.discarded",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "parentRevision": "W2-4",
+      "sourceRevision": "W2-5",
+      "occurredAt": "2026-12-24T09:00:00+08:00",
+      "changed": [],
+      "deleted": [],
+      "fullRefresh": false,
+      "planId": "W2"
+    }
+  ],
+  "nextCursor": "W2-C5",
+  "hasMore": false
+}

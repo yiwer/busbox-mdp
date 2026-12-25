@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "source": "hbads-busbox",
+  "sha256": {
+    "contracts/transit-data/v1/examples/exchange.json": "c1d9573947509a866c1259000465309d72239086cd33d47a1fb58dfa6683e6b3",
+    "contracts/transit-data/v1/examples/manifest.json": "a3704dacf2b194450f2e35f3c5ffe77ce1dc03a3526865abb4b936dce2d50d99",
+    "contracts/transit-data/v1/examples/page-1.json": "013263bdd90b6961804b3f1a8352f9fb827f8397e9f28301be7bd9da8a64228b",
+    "contracts/transit-data/v1/examples/page-2.json": "1cf22647619ae8ebf30a624b172f8808cc6b3b6dfa67b52cfc18e91ed5f2b931",
+    "contracts/transit-data/v1/examples/readonly/manifest.json": "914124bd2e3c4a2a4da88261cfee5b9825893597b40313763867852c8adc5942",
+    "contracts/transit-data/v1/examples/readonly/page-1.json": "013263bdd90b6961804b3f1a8352f9fb827f8397e9f28301be7bd9da8a64228b",
+    "contracts/transit-data/v1/examples/readonly/page-2.json": "1cf22647619ae8ebf30a624b172f8808cc6b3b6dfa67b52cfc18e91ed5f2b931",
+    "contracts/transit-data/v1/examples/readonly/source.json": "580d02824e60968e83464311ef023a687e6d6eb77fc1afe3b8767bbf1651fa20",
+    "contracts/transit-data/v1/examples/source.json": "0a923b6096db8051dbfd6975ebb7d33f9551b7fd82a652e175516f4164a21371",
+    "contracts/transit-data/v1/examples/workspace-W2/applied/manifest.json": "1197f4cb1213d42f1692d54063de7b2af25c28544dbfa57ecbe0d8e414950814",
+    "contracts/transit-data/v1/examples/workspace-W2/applied/page-1.json": "725d838018f714b801b5ed1616b96320f62337718993538552623b5cd5ea29d6",
+    "contracts/transit-data/v1/examples/workspace-W2/changes.json": "3b0cb7ab817541e46a12f2cb58fdca9cdc1d2dde98d0d483063608f096c5cec5",
+    "contracts/transit-data/v1/examples/workspace-W2/discarded.json": "3bbbf0bdaa13251d6ea6a8a9f1c91cb9c59fcc59d17dd32bc6d49e704f5b3fb4",
+    "contracts/transit-data/v1/examples/workspace-W2/manifest.json": "9c83cc07420b0cf7f8e5692c39dd19dff46d0de5b1411264e231988ab6e41253",
+    "contracts/transit-data/v1/examples/workspace-W2/page-1.json": "d262427f7f2312f82e317947447f0987c0bd324b7c0a9a1ef283fae984792150",
+    "contracts/transit-data/v1/openapi.json": "23d11e839f58a975a7b80b677b0ecdd33cbe8556ecfa1006f7b377b01910d7ba",
+    "contracts/transit-data/v1/README.md": "cfabf43725c97b96163bf8d18bca86e95aa825c91ea75083e0de775539870c1d",
+    "tools/transit-data/verify.py": "0ac25015b1dcb949c65ea230eaa30a10d1ac0000773bc36032292302ed8975f7",
+    "docs/contracts/transit-data-v1.md": "d63183eee55be396fd4cc0e400655d3f986140188f232aaaf96c4032c9065641"
+  }
+}

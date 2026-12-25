@@ -1,0 +1,91 @@
+{
+  "snapshotId": "snap-17",
+  "sourceRevision": "R17",
+  "page": 1,
+  "catalog": {
+    "companies": [
+      {
+        "companyId": "C1",
+        "name": "示例公交",
+        "serviceHotline": "012345"
+      }
+    ],
+    "regions": [],
+    "codes": [
+      {
+        "category": "direction_kind",
+        "code": "loop",
+        "labels": {
+          "zh-CN": "环行"
+        },
+        "enabled": true
+      },
+      {
+        "category": "pattern_type",
+        "code": "regular",
+        "labels": {
+          "zh-CN": "常规"
+        },
+        "enabled": true
+      },
+      {
+        "category": "fare_system",
+        "code": "flat",
+        "labels": {
+          "zh-CN": "一票制"
+        },
+        "enabled": true
+      },
+      {
+        "category": "ticket_type",
+        "code": "unattended",
+        "labels": {
+          "zh-CN": "无人售票"
+        },
+        "enabled": true
+      },
+      {
+        "category": "service_type",
+        "code": "scheduled",
+        "labels": {
+          "zh-CN": "定点发车"
+        },
+        "enabled": true
+      }
+    ],
+    "fields": [],
+    "sameRouteSingleBind": false,
+    "unavailableFields": [
+      "Stop.transfers",
+      "Stop.regionId"
+    ]
+  },
+  "stops": [
+    {
+      "stopId": "S12",
+      "rev": "stop-17",
+      "name": "人民广场",
+      "direction": "0",
+      "position": {
+        "lng": 113.75,
+        "lat": 23.03
+      },
+      "status": "active",
+      "extraProperties": {}
+    },
+    {
+      "stopId": "S14",
+      "rev": "stop-17",
+      "name": "体育馆",
+      "direction": "1",
+      "position": {
+        "lng": 113.76,
+        "lat": 23.03
+      },
+      "status": "active",
+      "extraProperties": {}
+    }
+  ],
+  "lines": [],
+  "patterns": []
+}

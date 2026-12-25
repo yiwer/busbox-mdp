@@ -1,0 +1,30 @@
+{
+  "sourceId": "city-a",
+  "scopeRevision": "visible-1",
+  "fromCursor": "W2-C3",
+  "events": [
+    {
+      "sourceId": "city-a",
+      "eventId": "W2-E4",
+      "kind": "workspace.changed",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "parentRevision": "W2-3",
+      "sourceRevision": "W2-4",
+      "occurredAt": "2026-12-24T08:05:00+08:00",
+      "changed": [
+        {
+          "kind": "stop",
+          "id": "S12"
+        }
+      ],
+      "deleted": [],
+      "fullRefresh": false,
+      "commandId": "correction-106"
+    }
+  ],
+  "nextCursor": "W2-C4",
+  "hasMore": false
+}

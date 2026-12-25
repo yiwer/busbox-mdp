@@ -1,0 +1,200 @@
+{
+  "snapshotId": "snap-W2-3",
+  "sourceRevision": "W2-3",
+  "page": 1,
+  "catalog": {
+    "companies": [
+      {
+        "companyId": "C1",
+        "name": "示例公交",
+        "serviceHotline": "012345"
+      }
+    ],
+    "regions": [],
+    "codes": [
+      {
+        "category": "direction_kind",
+        "code": "loop",
+        "labels": {
+          "zh-CN": "环行"
+        },
+        "enabled": true
+      },
+      {
+        "category": "pattern_type",
+        "code": "regular",
+        "labels": {
+          "zh-CN": "常规"
+        },
+        "enabled": true
+      },
+      {
+        "category": "fare_system",
+        "code": "flat",
+        "labels": {
+          "zh-CN": "一票制"
+        },
+        "enabled": true
+      },
+      {
+        "category": "ticket_type",
+        "code": "unattended",
+        "labels": {
+          "zh-CN": "无人售票"
+        },
+        "enabled": true
+      },
+      {
+        "category": "service_type",
+        "code": "scheduled",
+        "labels": {
+          "zh-CN": "定点发车"
+        },
+        "enabled": true
+      }
+    ],
+    "fields": [],
+    "sameRouteSingleBind": false,
+    "unavailableFields": [
+      "Stop.transfers",
+      "Stop.regionId"
+    ]
+  },
+  "stops": [
+    {
+      "stopId": "S12",
+      "rev": "W2-stop-3",
+      "name": "人民广场",
+      "direction": "0",
+      "position": {
+        "lng": 113.75,
+        "lat": 23.03
+      },
+      "status": "active",
+      "extraProperties": {},
+      "labels": {
+        "en-US": "People's Square"
+      }
+    },
+    {
+      "stopId": "S14",
+      "rev": "stop-17",
+      "name": "体育馆",
+      "direction": "1",
+      "position": {
+        "lng": 113.76,
+        "lat": 23.03
+      },
+      "status": "active",
+      "extraProperties": {}
+    }
+  ],
+  "lines": [
+    {
+      "lineId": "L1",
+      "name": "1路",
+      "number": "0001",
+      "status": "running",
+      "rev": "W2-line-9",
+      "fare": {
+        "fareSystemCode": "flat",
+        "ticketTypeCode": "unattended",
+        "fareMin": "3.00",
+        "fareMax": null
+      },
+      "companyId": "C1",
+      "extraProperties": {}
+    },
+    {
+      "lineId": "L2",
+      "name": "2路",
+      "number": "0002",
+      "status": "running",
+      "rev": "W2-line-2",
+      "fare": {
+        "fareSystemCode": "flat",
+        "ticketTypeCode": "unattended",
+        "fareMin": "3.00",
+        "fareMax": null
+      },
+      "companyId": "C1",
+      "extraProperties": {}
+    }
+  ],
+  "patterns": [
+    {
+      "lineId": "L1",
+      "routePatternId": "P1",
+      "name": "环行",
+      "directionKindCode": "loop",
+      "patternTypeCode": "regular",
+      "serviceTypeCode": "scheduled",
+      "departureTimes": [
+        "06:00",
+        "07:30"
+      ],
+      "status": "running",
+      "stops": [
+        {
+          "routeStopId": "RS1",
+          "stopId": "S12",
+          "seq": 1,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS2",
+          "stopId": "S14",
+          "seq": 2,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS3",
+          "stopId": "S12",
+          "seq": 3,
+          "pass": 2,
+          "extraProperties": {}
+        }
+      ],
+      "rev": "pattern-4"
+    },
+    {
+      "lineId": "L2",
+      "routePatternId": "P2",
+      "name": "环行",
+      "directionKindCode": "loop",
+      "patternTypeCode": "regular",
+      "serviceTypeCode": "scheduled",
+      "departureTimes": [
+        "06:00",
+        "07:30"
+      ],
+      "status": "running",
+      "stops": [
+        {
+          "routeStopId": "RS4",
+          "stopId": "S12",
+          "seq": 1,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS5",
+          "stopId": "S14",
+          "seq": 2,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS6",
+          "stopId": "S12",
+          "seq": 3,
+          "pass": 2,
+          "extraProperties": {}
+        }
+      ],
+      "rev": "W2-pattern-1"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "protocolVersion": "1.0.0",
+  "sourceId": "file-a",
+  "scopeRevision": "visible-1",
+  "networkId": "net-1",
+  "namespace": "import-2026",
+  "schemaRevision": "schema-1",
+  "coordinateSystem": "GCJ-02",
+  "directionMode": "code",
+  "timezone": "Asia/Shanghai",
+  "readContexts": [
+    "live"
+  ],
+  "identityPolicy": "stable",
+  "features": [],
+  "writes": [],
+  "maxPageSize": 500,
+  "retentionHours": 24,
+  "cursorRetentionHours": 0,
+  "receiptRetentionHours": 0
+}

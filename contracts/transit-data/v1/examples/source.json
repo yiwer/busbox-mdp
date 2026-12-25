@@ -1,0 +1,55 @@
+{
+  "protocolVersion": "1.0.0",
+  "sourceId": "city-a",
+  "scopeRevision": "visible-1",
+  "networkId": "net-1",
+  "namespace": "city-a-2026",
+  "schemaRevision": "schema-1",
+  "coordinateSystem": "GCJ-02",
+  "directionMode": "code",
+  "timezone": "Asia/Shanghai",
+  "readContexts": [
+    "live",
+    "workspace",
+    "plan"
+  ],
+  "identityPolicy": "stable",
+  "features": [
+    "search",
+    "resolve",
+    "changes",
+    "listPlans"
+  ],
+  "writes": [
+    {
+      "action": "stop.update",
+      "contexts": [
+        "live",
+        "workspace"
+      ],
+      "modes": [
+        "direct",
+        "proposal"
+      ],
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "action": "pattern.replaceStops",
+      "contexts": [
+        "workspace"
+      ],
+      "modes": [
+        "direct"
+      ],
+      "fields": [
+        "stops"
+      ]
+    }
+  ],
+  "maxPageSize": 500,
+  "retentionHours": 24,
+  "cursorRetentionHours": 168,
+  "receiptRetentionHours": 720
+}

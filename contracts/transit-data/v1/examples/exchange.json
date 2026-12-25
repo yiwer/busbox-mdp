@@ -1,0 +1,462 @@
+{
+  "OpenSnapshotRequest": [
+    {
+      "context": {
+        "kind": "live"
+      },
+      "pageSize": 2
+    },
+    {
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "atRevision": "W2-3"
+    },
+    {
+      "context": {
+        "kind": "plan",
+        "planId": "P3"
+      },
+      "atRevision": "plan-2"
+    }
+  ],
+  "PlanPage": [
+    {
+      "items": [
+        {
+          "context": {
+            "kind": "workspace",
+            "workspaceId": "W2"
+          },
+          "revision": "W2-3",
+          "name": "第二期",
+          "effectiveDate": "2026-12-25",
+          "sortOrder": 0,
+          "status": "active"
+        },
+        {
+          "context": {
+            "kind": "plan",
+            "planId": "P3"
+          },
+          "revision": "plan-2",
+          "name": "未来方案",
+          "effectiveDate": "2026-12-25",
+          "sortOrder": 1,
+          "status": "active"
+        }
+      ],
+      "nextCursor": null
+    }
+  ],
+  "SearchRequest": [
+    {
+      "kind": "stop",
+      "query": "广场"
+    }
+  ],
+  "SearchPage": [
+    {
+      "snapshotId": "snap-17",
+      "items": [
+        {
+          "stopId": "S12",
+          "rev": "stop-17",
+          "name": "人民广场",
+          "direction": "0",
+          "position": {
+            "lng": 113.75,
+            "lat": 23.03
+          },
+          "status": "active",
+          "extraProperties": {}
+        }
+      ],
+      "nextCursor": null
+    }
+  ],
+  "ResolveRequest": [
+    {
+      "items": [
+        {
+          "kind": "stop",
+          "id": "S12"
+        }
+      ],
+      "includePassing": true
+    }
+  ],
+  "Resolved": [
+    {
+      "snapshotId": "snap-17",
+      "stops": [
+        {
+          "stopId": "S12",
+          "rev": "stop-17",
+          "name": "人民广场",
+          "direction": "0",
+          "position": {
+            "lng": 113.75,
+            "lat": 23.03
+          },
+          "status": "active",
+          "extraProperties": {}
+        },
+        {
+          "stopId": "S14",
+          "rev": "stop-17",
+          "name": "体育馆",
+          "direction": "1",
+          "position": {
+            "lng": 113.76,
+            "lat": 23.03
+          },
+          "status": "active",
+          "extraProperties": {}
+        }
+      ],
+      "lines": [
+        {
+          "lineId": "L1",
+          "name": "1路",
+          "number": "0001",
+          "status": "running",
+          "rev": "line-8",
+          "fare": {
+            "fareSystemCode": "flat",
+            "ticketTypeCode": "unattended",
+            "fareMin": "2.00",
+            "fareMax": null
+          },
+          "companyId": "C1",
+          "extraProperties": {}
+        }
+      ],
+      "patterns": [
+        {
+          "lineId": "L1",
+          "routePatternId": "P1",
+          "name": "环行",
+          "directionKindCode": "loop",
+          "patternTypeCode": "regular",
+          "serviceTypeCode": "scheduled",
+          "departureTimes": [
+            "06:00",
+            "07:30"
+          ],
+          "status": "running",
+          "stops": [
+            {
+              "routeStopId": "RS1",
+              "stopId": "S12",
+              "seq": 1,
+              "pass": 1,
+              "extraProperties": {}
+            },
+            {
+              "routeStopId": "RS2",
+              "stopId": "S14",
+              "seq": 2,
+              "pass": 1,
+              "extraProperties": {}
+            },
+            {
+              "routeStopId": "RS3",
+              "stopId": "S12",
+              "seq": 3,
+              "pass": 2,
+              "extraProperties": {}
+            }
+          ],
+          "rev": "pattern-4"
+        }
+      ],
+      "missing": []
+    }
+  ],
+  "Command": [
+    {
+      "commandId": "correction-106",
+      "expectedBindingRevision": "binding-3",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "expectedRevision": "W2-stop-3",
+      "mode": "direct",
+      "reason": "核对公告后修正站名",
+      "action": "stop.update",
+      "target": {
+        "stopId": "S12"
+      },
+      "patch": {
+        "name": "人民广场站"
+      },
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      }
+    },
+    {
+      "commandId": "correction-107",
+      "expectedBindingRevision": "binding-3",
+      "context": {
+        "kind": "live"
+      },
+      "expectedRevision": "stop-17",
+      "mode": "direct",
+      "reason": "核对公告后修正站名",
+      "action": "stop.update",
+      "target": {
+        "stopId": "S12"
+      },
+      "patch": {
+        "name": "人民广场站"
+      },
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-17",
+        "sourceRevision": "R17"
+      }
+    },
+    {
+      "commandId": "adjust-108",
+      "expectedBindingRevision": "binding-3",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "expectedRevision": "W2-line-9",
+      "mode": "direct",
+      "reason": "去掉首次停靠，保留回程身份",
+      "action": "pattern.replaceStops",
+      "target": {
+        "lineId": "L1",
+        "routePatternId": "P1"
+      },
+      "patch": {
+        "stops": [
+          {
+            "routeStopId": "RS2",
+            "stopId": "S14"
+          },
+          {
+            "routeStopId": "RS3",
+            "stopId": "S12"
+          }
+        ]
+      },
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      }
+    }
+  ],
+  "Preview": [
+    {
+      "commandId": "correction-106",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "previewId": "preview-106",
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": "2026-12-24T08:10:00+08:00",
+      "changed": [
+        {
+          "kind": "stop",
+          "id": "S12"
+        }
+      ],
+      "approvalRequired": true,
+      "warnings": [],
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      },
+      "expectedBindingRevision": "binding-3"
+    }
+  ],
+  "Submission": [
+    {
+      "command": {
+        "commandId": "correction-106",
+        "expectedBindingRevision": "binding-3",
+        "context": {
+          "kind": "workspace",
+          "workspaceId": "W2"
+        },
+        "expectedRevision": "W2-stop-3",
+        "mode": "direct",
+        "reason": "核对公告后修正站名",
+        "action": "stop.update",
+        "target": {
+          "stopId": "S12"
+        },
+        "patch": {
+          "name": "人民广场站"
+        },
+        "basis": {
+          "sourceId": "city-a",
+          "networkId": "net-1",
+          "namespace": "city-a-2026",
+          "scopeRevision": "visible-1",
+          "snapshotId": "snap-W2-3",
+          "sourceRevision": "W2-3"
+        }
+      },
+      "previewId": "preview-106",
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "approvalRef": "approval-106"
+    }
+  ],
+  "Receipt": [
+    {
+      "sourceId": "city-a",
+      "commandId": "correction-106",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "updatedAt": "2026-12-24T08:03:00+08:00",
+      "status": "unknown",
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      },
+      "expectedBindingRevision": "binding-3"
+    },
+    {
+      "sourceId": "city-a",
+      "commandId": "correction-106",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "updatedAt": "2026-12-24T08:04:00+08:00",
+      "status": "pending",
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      },
+      "expectedBindingRevision": "binding-3"
+    },
+    {
+      "sourceId": "city-a",
+      "commandId": "correction-106",
+      "context": {
+        "kind": "workspace",
+        "workspaceId": "W2"
+      },
+      "updatedAt": "2026-12-24T08:05:00+08:00",
+      "status": "applied",
+      "sourceRevision": "W2-4",
+      "resultRevision": "W2-stop-4",
+      "eventId": "W2-E4",
+      "basis": {
+        "sourceId": "city-a",
+        "networkId": "net-1",
+        "namespace": "city-a-2026",
+        "scopeRevision": "visible-1",
+        "snapshotId": "snap-W2-3",
+        "sourceRevision": "W2-3"
+      },
+      "expectedBindingRevision": "binding-3"
+    }
+  ],
+  "ChangePage": [
+    {
+      "sourceId": "city-a",
+      "scopeRevision": "visible-1",
+      "fromCursor": "C17",
+      "events": [
+        {
+          "sourceId": "city-a",
+          "eventId": "E18",
+          "kind": "plan.published",
+          "context": {
+            "kind": "live"
+          },
+          "planId": "P3",
+          "effectiveDate": "2026-12-25",
+          "parentRevision": "R17",
+          "sourceRevision": "R18",
+          "occurredAt": "2026-12-25T06:00:00+08:00",
+          "changed": [
+            {
+              "kind": "line",
+              "id": "L1"
+            }
+          ],
+          "deleted": [],
+          "fullRefresh": false
+        }
+      ],
+      "nextCursor": "C18",
+      "hasMore": true
+    },
+    {
+      "sourceId": "city-a",
+      "scopeRevision": "visible-1",
+      "fromCursor": "C18",
+      "events": [
+        {
+          "sourceId": "city-a",
+          "eventId": "E19",
+          "kind": "live.corrected",
+          "context": {
+            "kind": "live"
+          },
+          "parentRevision": "R18",
+          "sourceRevision": "R19",
+          "occurredAt": "2026-12-25T06:15:00+08:00",
+          "changed": [
+            {
+              "kind": "stop",
+              "id": "S14"
+            }
+          ],
+          "deleted": [],
+          "fullRefresh": false
+        }
+      ],
+      "nextCursor": "C19",
+      "hasMore": false
+    }
+  ],
+  "Problem": [
+    {
+      "type": "about:blank",
+      "title": "修改冲突",
+      "status": 409,
+      "code": "REVISION_CONFLICT",
+      "requestId": "req-9",
+      "retryable": false,
+      "currentRevision": "stop-19"
+    }
+  ]
+}

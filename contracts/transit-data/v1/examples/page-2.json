@@ -1,0 +1,62 @@
+{
+  "snapshotId": "snap-17",
+  "sourceRevision": "R17",
+  "page": 2,
+  "stops": [],
+  "lines": [
+    {
+      "lineId": "L1",
+      "name": "1路",
+      "number": "0001",
+      "status": "running",
+      "rev": "line-8",
+      "fare": {
+        "fareSystemCode": "flat",
+        "ticketTypeCode": "unattended",
+        "fareMin": "2.00",
+        "fareMax": null
+      },
+      "companyId": "C1",
+      "extraProperties": {}
+    }
+  ],
+  "patterns": [
+    {
+      "lineId": "L1",
+      "routePatternId": "P1",
+      "name": "环行",
+      "directionKindCode": "loop",
+      "patternTypeCode": "regular",
+      "serviceTypeCode": "scheduled",
+      "departureTimes": [
+        "06:00",
+        "07:30"
+      ],
+      "status": "running",
+      "stops": [
+        {
+          "routeStopId": "RS1",
+          "stopId": "S12",
+          "seq": 1,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS2",
+          "stopId": "S14",
+          "seq": 2,
+          "pass": 1,
+          "extraProperties": {}
+        },
+        {
+          "routeStopId": "RS3",
+          "stopId": "S12",
+          "seq": 3,
+          "pass": 2,
+          "extraProperties": {}
+        }
+      ],
+      "rev": "pattern-4"
+    }
+  ]
+}

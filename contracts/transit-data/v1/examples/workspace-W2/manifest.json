@@ -1,0 +1,30 @@
+{
+  "sourceId": "city-a",
+  "scopeRevision": "visible-1",
+  "networkId": "net-1",
+  "namespace": "city-a-2026",
+  "schemaRevision": "schema-1",
+  "coordinateSystem": "GCJ-02",
+  "directionMode": "code",
+  "timezone": "Asia/Shanghai",
+  "snapshotId": "snap-W2-3",
+  "sourceRevision": "W2-3",
+  "context": {
+    "kind": "workspace",
+    "workspaceId": "W2"
+  },
+  "coverage": "full",
+  "createdAt": "2026-12-24T08:00:00+08:00",
+  "expiresAt": "2026-12-25T08:00:00+08:00",
+  "afterCursor": "W2-C3",
+  "counts": {
+    "stops": 2,
+    "lines": 2,
+    "patterns": 2,
+    "routeStops": 6
+  },
+  "pageDigests": [
+    "d262427f7f2312f82e317947447f0987c0bd324b7c0a9a1ef283fae984792150"
+  ],
+  "contentDigest": "57783db19942b2635992a1e11613f066b95b0b7a54e641f65c173b6678c49958"
+}
